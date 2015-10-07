@@ -23,7 +23,7 @@ PersDB is split into three different type of processes, each with it's own set o
   * read password database
   * fork unprivileged and db privileged children
   * authenticate and authorize clients coming in via the unprivileged child
-* unprivileged ([preauth](https://github.com/Netsend/persdb/blob/privsep/lib/preauth_exec.js))
+* unprivileged ([preauth](https://github.com/Netsend/persdb/blob/master/lib/preauth_exec.js))
   * handle incoming connections (local TCP, WebSocket tls)
   * handle auth requests (parse incoming data as a line-separated JSON stream)
   * pass auth requests to the privileged parent for verification
@@ -36,7 +36,7 @@ PersDB is split into three different type of processes, each with it's own set o
 
 The privileged process is started as root. It spawns db children and an unprivileged child to handle incoming connections. Once all this is done the privileged process [chroots](https://www.npmjs.org/package/chroot) itself and drops privileges to the configured user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
 
-The privileged process uses it's IPC channel with the unprivileged connection handler to get new [auth requests](https://github.com/Netsend/persdb/blob/privsep/lib/auth_request.js) and connections. The privileged process does the verification (bcrypt) and if successful it passes a [push request](https://github.com/Netsend/persdb/blob/privsep/lib/push_request.js) and the connection to the accompanying db privileged process using it's IPC channel. The db privileged process can then start sending it's data over the received connection.
+The privileged process uses it's IPC channel with the unprivileged connection handler to get new [auth requests](https://github.com/Netsend/persdb/blob/master/lib/auth_request.js) and connections. The privileged process does the verification (bcrypt) and if successful it passes a [push request](https://github.com/Netsend/persdb/blob/master/lib/push_request.js) and the connection to the accompanying db privileged process using it's IPC channel. The db privileged process can then start sending it's data over the received connection.
 
 This mitigates:
 * Remote exploits of bugs in V8, libuv, OpenSSL and other bundled C/C++ code that comes with NodeJS. The code that is reachable over the network is decoupled and chrooted and can only communicate with a privileged parent via a socketpair. Only a strictly typed single JSON object is accepted as input on this channel which makes it easy to parse, put bounds checks in place, and disconnect early if invalid.
