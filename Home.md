@@ -1,1 +1,1 @@
-Welcome to the persdb wiki!
+Security by design: [[privilege separation]]
