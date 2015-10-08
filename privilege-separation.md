@@ -8,7 +8,7 @@ Principle of least privilege, split privileges between system processes:
 * chroot to /var/empty
 * drop to a system account that is only used for one specific type of process/privilege
 * make sure any other environmental leaks are closed like open file descriptors etc.
-* limit the remote attack vector to a single unnamed pipe (the IPC channel with the privileged parent)
+* limit the remote attack vector to a single unnamed pipe (the IPC channel with the master process)
 * further reduce the attack surface by utilizing an extremely simple authentication protocol:
   * use a simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
   * accept exactly one auth packet per connection
@@ -19,14 +19,14 @@ Principle of least privilege, split privileges between system processes:
 **Design**
 
 PersDB is split into three different type of processes, each with it's own set of privileges:
-* privileged (master)
+* privileged at start (master)
   * read password database
   * fork unprivileged and db privileged children
   * authenticate and authorize clients coming in via the unprivileged child
 * unprivileged ([preauth](https://github.com/Netsend/persdb/blob/master/lib/preauth_exec.js))
   * handle incoming connections (local TCP, WebSocket tls)
   * handle auth requests (parse incoming data as a line-separated JSON stream)
-  * pass auth requests to the privileged parent for verification
+  * pass auth requests to the parent for verification
 * db privilege (db)
   * write to local database
   * send requested data as BSON over authenticated incoming connections
@@ -34,15 +34,17 @@ PersDB is split into three different type of processes, each with it's own set o
 
 ![flow chart](https://www.netsend.nl/persdb_flow_chart.svg)
 
-The privileged process is started as root. It spawns db children and an unprivileged child to handle incoming connections. Once all this is done the privileged process [chroots](https://www.npmjs.org/package/chroot) itself and drops privileges to the configured user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. Each spawned process chroots and drops privileges right after all needed modules are included.
+The master process is started as root. Reads config and password databases, then spawns db children and an unprivileged child to handle incoming connections (local TCP and/or WebSocket depending on configured listen directive). Once all this is done the privileged process [chroots](https://www.npmjs.org/package/chroot) itself and drops privileges to the configured user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. After dropping privileges each configured perspective is evaluated and connections that should be initiated server-side are passed to the corresponding db child along with import and export rules, so that the child can initiate a new connection.
 
-The privileged process uses it's IPC channel with the unprivileged connection handler to get new [auth requests](https://github.com/Netsend/persdb/blob/master/lib/auth_request.js) and connections. The privileged process does the verification (bcrypt) and if successful it passes a [push request](https://github.com/Netsend/persdb/blob/master/lib/push_request.js) and the connection to the accompanying db privileged process using it's IPC channel. The db privileged process can then start sending it's data over the received connection.
+Each spawned db child drops privileges after all requested modules are loaded and before new connections are initiated.
+
+The pre-auth process drops privileges after it's servers are started and only exists if at least one listen directive is given. New [auth requests](https://github.com/Netsend/persdb/blob/master/lib/auth_request.js) and connections are tested if they contain a valid JSON auth request in the first 1024 bytes and if so are sent via IPC along with the socket to the parent for further evaluation. The privileged process does the verification using bcrypt and if successful it passes a [pull](https://github.com/Netsend/persdb/blob/master/lib/pull_request.js)- and [push request](https://github.com/Netsend/persdb/blob/master/lib/push_request.js) and the connection to the accompanying db privileged process. The db privileged process can then start sending and receiving BSON over the received connection.
 
 This mitigates:
-* Remote exploits of bugs in V8, libuv, OpenSSL and other bundled C/C++ code that comes with NodeJS. The code that is reachable over the network is decoupled and chrooted and can only communicate with a privileged parent via a socketpair. Only a strictly typed single JSON object is accepted as input on this channel which makes it easy to parse, put bounds checks in place, and disconnect early if invalid.
-* Escalation of the unprivileged process reading or writing to any database, since it has no database connection.
-* db privileged process reading anything other then it's own database
-* Both the privileged process and the unprivileged process can be chrooted to `/var/empty`. db privileged processes are chrooted to the location of the LevelDB.
+* Remote exploits of bugs in V8, libuv, OpenSSL and other bundled C/C++ code that comes with NodeJS. The code that is reachable over the network is decoupled and chrooted and can only communicate with a privileged parent via a socketpair. Only a strictly typed single JSON object is accepted as input on this channel which makes it easy to parse, put bounds checks in place, and disconnect early if invalid. The largest attack vector comes from the optional WebSocket server.
+* Escalation of the pre-auth process reading or writing to any database, since it is chrooted.
+* db privileged process reading anything other then it's own database (chroot)
+* Both the master process and the unprivileged process can be chrooted to `/var/empty`. db privileged processes are chrooted to the location of the LevelDB.
 
 **TODO**
 
