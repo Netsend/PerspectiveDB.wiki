@@ -9,12 +9,7 @@ Principle of least privilege, split privileges between system processes:
 * drop to a system account that is only used for one specific type of process/privilege
 * make sure any other environmental leaks are closed like open file descriptors etc.
 * limit the remote attack vector to a single unnamed pipe (the IPC channel with the master process)
-* further reduce the attack surface by utilizing an extremely simple protocol:
-  * use a simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
-  * accept exactly one auth packet per connection
-  * require strict protocol conformance
-  * disconnect if credentials are invalid or protocol is violated
-  * require only two states per connection, either "authenticated" or "to-authenticate"
+* further reduce the attack surface by utilizing an extremely simple [protocol](https://github.com/Netsend/persdb/wiki/Protocol)
 
 **Design**
 
