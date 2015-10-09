@@ -14,15 +14,15 @@ Principle of least privilege, split privileges between system processes:
 **Design**
 
 PersDB is split into three different type of processes, each with it's own set of privileges:
-* privileged at start (master)
+* master (privileged at start)
   * read password database
   * fork unprivileged and db privileged children
   * authenticate and authorize clients coming in via the unprivileged child
-* unprivileged ([preauth](https://github.com/Netsend/persdb/blob/master/lib/preauth_exec.js))
+* [preauth](https://github.com/Netsend/persdb/blob/master/lib/preauth_exec.js) (unprivileged)
   * handle incoming connections (local TCP, WebSocket tls)
   * handle auth requests (parse incoming data as a line-separated JSON stream)
   * pass auth requests to the parent for verification
-* db privilege (db)
+* db (one db privilege)
   * write to local database
   * send requested data as BSON over authenticated incoming connections
   * send auth request to configured remotes over ssh, local tcp or WebSocket tls
