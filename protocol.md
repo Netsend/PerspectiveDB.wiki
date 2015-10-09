@@ -6,8 +6,8 @@ A db process will initiate a connection by sending an auth request. The peer wil
 * username
 * password
 * name
-* url
-* offset
+* [url]  defaults to tcp://127.0.0.1:2344
+* [offset]
 
 *auth response*
 * [start] {Boolean|String}  auth request is accepted and indicates whether or not there is an interest in data at the remote as well:
