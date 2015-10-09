@@ -1,5 +1,3 @@
-# Protocol
-
 Each _db process_ gets a perspective configuration. This consists of connections to initiate, connections to receive. And for each connection a set of credentials, import- and export hooks, filters and hide parameters.
 
 A db process will initiate a connection by sending an auth request. The peer will either disapprove by disconnecting or approve by responding with a data request intent. After these initial messages are sent in both ways, each direction can decide to start sending BSON data.
