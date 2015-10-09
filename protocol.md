@@ -1,4 +1,4 @@
-*Protocol*
+# Protocol
 
 Each _db process_ gets a perspective configuration. This consists of connections to initiate, connections to receive. And for each connection a set of credentials, import- and export hooks, filters and hide parameters.
 
