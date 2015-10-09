@@ -12,6 +12,10 @@ A db process will initiate a connection by sending an auth request. The peer wil
 * offset
 
 *auth response*
-* [start] {Boolean|String}  indicates an interest in data starting at the beginning (true), a certain offset (String version) or no interest in data (false).
+* [start] {Boolean|String}  auth request is accepted and indicates whether or not there is an interest in data at the remote as well:
+  * *true*  from the beginning
+  * *false*  remote has no interest in data itself
+  * *string version*  start at the given version
+
 
 An auth response must be followed by a serie BSON data starting at the requested offset or the beginning if no offset is given.
