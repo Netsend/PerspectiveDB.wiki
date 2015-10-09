@@ -23,13 +23,14 @@ PersDB is split into three different type of processes, each with it's own set o
   * handle auth requests (parse incoming data as a line-separated JSON stream)
   * pass auth requests to the parent for verification
 * db (one db privilege)
-  * write to local database
+  * write to database in chroot
+  * initiate auth request to configured remotes over ssh, local tcp or WebSocket tls
   * send requested data as BSON over authenticated incoming connections
-  * send auth request to configured remotes over ssh, local tcp or WebSocket tls
+
 
 ![flow chart](https://www.netsend.nl/persdb_flow_chart.svg)
 
-The master process is started as root. Reads config and password databases, then spawns db children and an unprivileged child to handle incoming connections (local TCP and/or WebSocket depending on configured listen directive). Once all this is done the privileged process [chroots](https://www.npmjs.org/package/chroot) itself and drops privileges to the configured user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. After dropping privileges each configured perspective is evaluated and connections that should be initiated server-side are passed to the corresponding db child along with import and export rules, so that the child can initiate a new connection.
+The master process is started as root. Reads config and password databases, then spawns db children and an unprivileged child to handle incoming connections (local TCP and/or WebSocket depending on configured listen directive). Once all this is done the privileged process [chroots](https://www.npmjs.org/package/chroot) itself and drops privileges to the configured user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. After dropping privileges _master_ sends each perspective configuration (import and export rules) to the corresponding db child, so that the child can initiate new connections.
 
 Each spawned db child drops privileges after all requested modules and hooks are loaded and before new connections are initiated.
 
