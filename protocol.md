@@ -3,11 +3,11 @@ Each _db process_ gets a perspective configuration. This consists of connections
 A db process will initiate a connection by sending an auth request. The peer will either disapprove by disconnecting or approve by responding with a data request intent. After these initial messages are sent in both ways, each direction can decide to start sending BSON data.
 
 *auth request*
-* username
-* password
-* name
-* [url]  defaults to tcp://127.0.0.1:2344
-* [offset]
+* username {String}
+* password {String}
+* name {String}  name of the perspective to connect to (local handler)
+* [url] {String}  defaults to tcp://127.0.0.1:2344
+* [offset] {String}
 
 *auth response*
 * [start] {Boolean|String}  auth request is accepted and indicates whether or not there is an interest in data at the remote as well:
