@@ -46,6 +46,10 @@ This mitigates:
 * db privileged process reading anything other then it's own database (chroot)
 * Both the master process and the unprivileged process can be chrooted to `/var/empty`. db privileged processes are chrooted to the location of the LevelDB.
 
+**Protocol**
+
+Each /db process/ get's a list of connections to initiate. This consists of an auth request and a pull request which are sent in the first message to the destination (url). The destination will either disconnect, or reply with a pull request as well. After these initial messages are sent in both ways, each direction can decide to sent BSON data or nothing.
+
 **TODO**
 
 * better handle DoS of preauth process (maybe spawn one preauth per connection)
