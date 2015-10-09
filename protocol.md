@@ -9,7 +9,7 @@ A db process will initiate a connection by sending an auth request. The peer wil
 * [url] {String}  defaults to tcp://127.0.0.1:2344
 * [offset] {String}
 
-An auth request will be either disconnected or followed up by a auth response.
+An auth request will be either disconnected or followed up by an auth response.
 
 *auth response*
 * [start] {Boolean|String}  auth request is accepted and indicates whether or not there is an interest in data at the remote as well:
