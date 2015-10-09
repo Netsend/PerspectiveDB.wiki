@@ -16,4 +16,4 @@ A db process will initiate a connection by sending an auth request. The peer wil
   * *string version*  remote is interested in data starting at the given version
 
 
-An auth response must be followed by a serie BSON data starting at the requested offset or the beginning if no offset is given.
+An auth response must be followed by a series of BSON data starting at the requested offset or the beginning if no offset is given.
