@@ -15,6 +15,7 @@ A db process will initiate a connection by sending an auth request. The peer wil
 * name {String}  name of the perspective to connect to (local handler)
 * [url] {String}  defaults to tcp://127.0.0.1:2344
 * [offset] {String}
+* JSON stringified + 1 = max 1024 bytes
 
 **_stripped auth request_**
 * username {String}
@@ -27,6 +28,7 @@ An auth request will be either disconnected or followed up by an auth response.
   * *false*  remote has no interest in data itself
   * *true*  remote is interested in data from the start
   * *string version*  remote is interested in data starting at the given version
+* JSON stringified + 1 = max 64 bytes
 
 
 An auth response must be followed by a series of BSON data starting at the requested offset or the beginning if no offset is given.
