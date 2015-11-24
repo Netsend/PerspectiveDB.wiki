@@ -22,7 +22,7 @@ PersDB is split into three different type of processes, each with it's own set o
   * handle incoming connections (local TCP, WebSocket tls)
   * handle auth requests (parse incoming data as a line-separated JSON stream)
   * pass auth requests to the parent for verification
-* db (one db privilege)
+* [db](https://github.com/Netsend/persdb/blob/master/lib/db_exec.js) (one db privilege)
   * write to database in chroot
   * initiate auth request to configured remotes over ssh, local tcp or WebSocket tls
   * send requested data as BSON over authenticated incoming connections
