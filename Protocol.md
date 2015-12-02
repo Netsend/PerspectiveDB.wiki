@@ -10,12 +10,12 @@ A db process will initiate a connection by sending an auth request. The peer wil
 * require only two states per connection, either "authenticated" or "to-authenticate"
 
 **_auth request_**
+JSON stringified < 1024 bytes. Fields:
 * username {String}
 * password {String}
-* name {String}  name of the perspective to connect to (local handler)
-* [url] {String}  defaults to tcp://127.0.0.1:2344
 * [offset] {String}
-* JSON stringified < 1024 bytes
+* [url] {String}  defaults to tcp://127.0.0.1:2344
+
 
 **_stripped auth request_**
 * username {String}
