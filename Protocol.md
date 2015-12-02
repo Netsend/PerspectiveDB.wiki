@@ -15,7 +15,6 @@ Fields:
 * username {String}
 * password {String}
 * [offset] {String}
-* [url] {String}  defaults to tcp://127.0.0.1:2344
 
 
 ### stripped auth request ###
