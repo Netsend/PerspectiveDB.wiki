@@ -10,7 +10,8 @@ A db process will initiate a connection by sending an auth request. The peer wil
 * require only two states per connection, either "authenticated" or "to-authenticate"
 
 ### auth request ###
-JSON stringified < 1024 bytes. Fields:
+Total request must be JSON stringified and be less than 1024 bytes.
+Fields:
 * username {String}
 * password {String}
 * [offset] {String}
