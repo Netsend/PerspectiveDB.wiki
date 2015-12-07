@@ -14,6 +14,7 @@ Total request must be JSON stringified and be less than 512 bytes.
 Fields:
 * username {String}
 * password {String}
+* db {String}
 * [offset] {String}
 
 
