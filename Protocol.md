@@ -3,14 +3,14 @@ Each _db process_ gets a perspective configuration. This consists of connections
 A db process will initiate a connection by sending an auth request. The peer will either disapprove by disconnecting or approve by responding with a data request intent. After these initial messages are sent in both ways, each direction can decide to start sending BSON data.
 
 ## Properties ##
-* simple, easy to parse and bounds check "auth" packet (max 512 bytes)
+* simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
 * require the auth packet as the first packet on a new connection
 * accept exactly one auth packet per connection
 * disconnect if credentials are invalid or protocol is violated
 * require only two states per connection, either "authenticated" or "to-authenticate"
 
 ### auth request ###
-Total request must be JSON stringified and be less than 512 bytes.
+Total request must be JSON stringified and be less than 1024 bytes.
 Fields:
 * username {String}
 * password {String}
