@@ -1,6 +1,6 @@
-Each db process gets a perspective configuration. This consists of import- and export hooks, filters and hide parameters.
+Each db process gets a set of perspective configurations. Each perspective configuration consists of import- and export hooks, filters and hide parameters.
 
-A db process will both receive and initiate a data request, this is part of the handshake. After these initial messages are sent in both ways, each direction can decide to start sending BSON data.
+A db process receives connections accompanied with a perspective name and optionally a start attribute from the master process (it's parent). The local offset is determined and a data request is sent to the other side. At the same time a data request is expected from the peer. If both parties exchanged one data request, data can be sent in both or only one direction.
 
 ## Properties ##
 * simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
