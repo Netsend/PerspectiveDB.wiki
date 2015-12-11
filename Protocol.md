@@ -15,13 +15,6 @@ Fields:
 * username {String}
 * password {String}
 * db {String}
-* [start] {Boolean|String}
-
-### stripped auth request ###
-* username {String}
-* [start] {Boolean|String}
-
-An auth request will be either disconnected or followed up by a data response.
 
 ### data request/response ###
 * [start] {Boolean|String}  indicates whether or not there is an interest in data:
@@ -33,3 +26,8 @@ An auth request will be either disconnected or followed up by a data response.
 If start is _false_ the receiver must not send any more data.
 If start is _true_ the receiver must start sending a series of BSON data starting at the beginning.
 If start is a _version_ string the receiver must start sending a series of BSON data starting right after this version.
+
+### internal data request ###
+* perspective {String}
+
+An internal data request will be sent to the appropriate database after authentication is successful.
