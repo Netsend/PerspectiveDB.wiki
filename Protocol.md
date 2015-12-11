@@ -30,4 +30,4 @@ If start is a _version_ string the receiver must start sending a series of BSON 
 ### internal data request ###
 * perspective {String}
 
-An internal data request will be sent to the appropriate database after authentication is successful.
+An internal data request will be sent from the master process to the appropriate database after authentication is successful.
