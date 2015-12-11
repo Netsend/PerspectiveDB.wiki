@@ -15,11 +15,11 @@ Fields:
 * username {String}
 * password {String}
 * db {String}
-* [offset] {String}
+* [start] {Boolean|String}
 
 ### stripped auth request ###
 * username {String}
-* [offset] {String}
+* [start] {Boolean|String}
 
 An auth request will be either disconnected or followed up by a data response.
 
