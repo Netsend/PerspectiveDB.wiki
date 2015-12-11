@@ -7,7 +7,7 @@ A db process will initiate a connection by sending an auth request. The peer wil
 * require the auth packet as the first packet on a new connection
 * accept exactly one auth packet per connection
 * disconnect if credentials are invalid or protocol is violated
-* require only two states per connection, either "authenticated" or "to-authenticate"
+* require only two states per connection, either "authenticated" or "unauthenticated"
 
 ### auth request ###
 Total request must be JSON stringified and be less than 1024 bytes.
