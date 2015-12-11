@@ -1,6 +1,6 @@
 Each db process gets a set of perspective configurations. Each perspective configuration consists of import- and export hooks, filters and hide parameters.
 
-A db process receives connections accompanied with a perspective name and optionally a start attribute from the master process (it's parent). The local offset is determined and a data request is sent to the other side. At the same time a data request is expected from the peer. If both parties exchanged one data request, data can be sent in both or only one direction.
+A db process receives connections accompanied with a perspective name from the master process (it's parent). The local offset is determined and a data request is sent to the other side. At the same time a data request is expected from the peer. If both parties exchanged one data request, data can be sent in both or only one direction.
 
 ## Properties ##
 * simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
