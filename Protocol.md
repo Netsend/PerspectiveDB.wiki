@@ -1,6 +1,6 @@
-Each _db process_ gets a perspective configuration. This consists of connections to initiate, connections to receive. And for each connection a set of credentials, import- and export hooks, filters and hide parameters.
+Each db process gets a perspective configuration. This consists of import- and export hooks, filters and hide parameters.
 
-A db process will initiate a connection by sending an auth request. The peer will either disapprove by disconnecting or approve by responding with a data request intent. After these initial messages are sent in both ways, each direction can decide to start sending BSON data.
+A db process will both receive and initiate a data request, this is part of the handshake. After these initial messages are sent in both ways, each direction can decide to start sending BSON data.
 
 ## Properties ##
 * simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
@@ -17,19 +17,19 @@ Fields:
 * db {String}
 * [offset] {String}
 
-
 ### stripped auth request ###
 * username {String}
 * [offset] {String}
 
-An auth request will be either disconnected or followed up by an auth response.
+An auth request will be either disconnected or followed up by a data response.
 
-### auth response ###
-* [start] {Boolean|String}  auth request is accepted and indicates whether or not there is an interest in data at the remote as well:
-  * *false*  remote has no interest in data itself
-  * *true*  remote is interested in data from the start
-  * *string version*  remote is interested in data starting at the given version
+### data request/response ###
+* [start] {Boolean|String}  indicates whether or not there is an interest in data:
+  * *false*  sending side has no interest in data itself
+  * *true*  sending side is interested in data from the start
+  * *string version*  sending side is interested in data starting at _version_
 * JSON stringified < 64 bytes
 
-
-An auth response must be followed by a series of BSON data starting at the requested offset or the beginning if no offset is given.
+If start is _false_ the receiver must not send any more data.
+If start is _true_ the receiver must start sending a series of BSON data starting at the beginning.
+If start is a _version_ string the receiver must start sending a series of BSON data starting right after this version.
