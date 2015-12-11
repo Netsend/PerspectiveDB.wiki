@@ -7,7 +7,7 @@ A db process will both receive and initiate a data request, this is part of the 
 * require the auth packet as the first packet on a new connection
 * accept exactly one auth packet per connection
 * disconnect if credentials are invalid or protocol is violated
-* require only two states per connection, either "authenticated" or "unauthenticated"
+* require only three states per connection, "unauthenticated", "authenticated" and "transfer"
 
 ### auth request ###
 Total request must be JSON stringified and be less than 1024 bytes.
