@@ -23,7 +23,7 @@ Fields:
   * *false*  sending side has no interest in data itself
   * *true*  sending side is interested in data from the start
   * *string version*  sending side last _version_
-* JSON stringified < 64 bytes
+* JSON stringified < 512 bytes
 
 If start is _false_ the receiver must not send any more data.
 If start is _true_ the receiver must start sending a series of BSON data starting at the beginning.
