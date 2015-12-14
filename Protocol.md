@@ -29,8 +29,8 @@ If start is _false_ the receiver must not send any more data.
 If start is _true_ the receiver must start sending a series of BSON data starting at the beginning.
 If start is a _version_ string the receiver must start sending a series of BSON data starting right after this version.
 
-### internal data request ###
+### internal authorized connection forward ###
 * perspective {String}
 * connection {fd}
 
-An internal data request will be sent from the master process to the appropriate database after authentication is successful.
+As soon as an auth request is received and validated, the connection will be either disconnected or forwarded from the master process to the appropriate database.
