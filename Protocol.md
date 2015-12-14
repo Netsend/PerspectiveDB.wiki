@@ -18,8 +18,8 @@ Fields:
 * password {String}
 * db {String}
 
-### data request/response ###
-* [start] {Boolean|String}  indicates whether or not there is an interest in data:
+### data request ###
+* start {Boolean|String}  indicates whether or not there is an interest in data:
   * *false*  sending side has no interest in data itself
   * *true*  sending side is interested in data from the start
   * *string version*  sending side last _version_
