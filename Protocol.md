@@ -22,7 +22,7 @@ Fields:
 * [start] {Boolean|String}  indicates whether or not there is an interest in data:
   * *false*  sending side has no interest in data itself
   * *true*  sending side is interested in data from the start
-  * *string version*  sending side is interested in data starting at _version_
+  * *string version*  sending side last _version_
 * JSON stringified < 64 bytes
 
 If start is _false_ the receiver must not send any more data.
