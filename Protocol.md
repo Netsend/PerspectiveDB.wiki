@@ -37,3 +37,13 @@ If start is a _version_ string the receiver must start sending a series of BSON 
 * connection {fd}
 
 As soon as an auth request is received and validated, the connection will be either disconnected or forwarded from the master process to the appropriate database. New versions will be submitted on the data channel, optionally the old version can be included as well.
+
+### request version channel ###
+* connection {fd}
+
+The master process is able to open up a version channel. A version channel facilitates version requests. A version request is an asynchronous lookup of the latest version of an arbitrary id.
+
+### version request ###
+* id: {mixed}
+
+A version request consists of an optional id. The database is expected to return the latest version for the requested id, or the latest version that is written in the DAG. All operations must be run on the _local database.
