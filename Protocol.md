@@ -31,14 +31,14 @@ If start is _false_ the receiver must not send any more data.
 If start is _true_ the receiver must start sending a series of BSON data starting at the beginning.
 If start is a _version_ string the receiver must start sending a series of BSON data starting right after this version.
 
-### request data channel ###
+### open data channel ###
 * perspective {String}
 * includePrevHead {Bool}
 * connection {fd}
 
 As soon as an auth request is received and validated, the connection will be either disconnected or forwarded from the master process to the appropriate database. New versions will be submitted on the data channel, optionally the previous head can be included with the new.
 
-### request version channel ###
+### open version channel ###
 * connection {fd}
 
 The master process is able to open up a version channel. A version channel facilitates version requests. A version request is an asynchronous lookup of the latest version of an arbitrary id.
