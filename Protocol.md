@@ -1,3 +1,5 @@
+![flow chart](https://www.netsend.nl/persdb_protocol_flow_chart.svg)
+
 On startup the master forks each db process and sends it a set of perspective configurations. Each perspective configuration consists of import- and export hooks, filters and hide parameters.
 
 The master process receives and initiates new connections. The first packet on a connection should be an auth request. If an auth request is accepted, the connection is passed to the corresponding db process.
