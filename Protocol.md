@@ -1,10 +1,10 @@
-![flow chart](https://www.netsend.nl/persdb_protocol_flow_chart.svg)
-
 On startup the master forks each db process and sends it a set of perspective configurations. Each perspective configuration consists of import- and export hooks, filters and hide parameters.
 
 The master process receives and initiates new connections. The first packet on a connection should be an auth request. If an auth request is accepted, the connection is passed to the corresponding db process.
 
 A db process receives authenticated connections accompanied with a perspective name from the master process (it's parent). The local offset is determined and a data request is sent to the other side. At the same time a data request is expected from the peer. If both parties exchanged one data request, data can be sent in both or only one direction.
+
+![flow chart](https://www.netsend.nl/persdb_protocol_flow_chart.svg)
 
 ## Properties ##
 * simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
