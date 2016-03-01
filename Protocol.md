@@ -33,10 +33,10 @@ If start is a _version_ string the receiver must start sending a series of BSON 
 
 ### request data channel ###
 * perspective {String}
-* includeOld {Bool}
+* includePrevHead {Bool}
 * connection {fd}
 
-As soon as an auth request is received and validated, the connection will be either disconnected or forwarded from the master process to the appropriate database. New versions will be submitted on the data channel, optionally the old version can be included as well.
+As soon as an auth request is received and validated, the connection will be either disconnected or forwarded from the master process to the appropriate database. New versions will be submitted on the data channel, optionally the previous head can be included with the new.
 
 ### request version channel ###
 * connection {fd}
