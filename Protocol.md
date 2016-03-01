@@ -47,3 +47,5 @@ The master process is able to open up a version channel. A version channel facil
 * id: {mixed}
 
 A version request consists of an optional id. The database is expected to return the latest version of the requested id, or in case id is null, the latest version that is written in the DAG. All operations must be run on the _local database.
+
+![flow chart](https://www.netsend.nl/persdb_fork_flow_chart.svg)
