@@ -31,8 +31,9 @@ If start is _false_ the receiver must not send any more data.
 If start is _true_ the receiver must start sending a series of BSON data starting at the beginning.
 If start is a _version_ string the receiver must start sending a series of BSON data starting right after this version.
 
-### internal authorized connection forward ###
+### request data channel ###
 * perspective {String}
+* includeOld {Bool}
 * connection {fd}
 
-As soon as an auth request is received and validated, the connection will be either disconnected or forwarded from the master process to the appropriate database.
+As soon as an auth request is received and validated, the connection will be either disconnected or forwarded from the master process to the appropriate database. New versions will be submitted on the data channel, optionally the old version can be included as well.
