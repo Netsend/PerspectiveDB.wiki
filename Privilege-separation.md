@@ -14,7 +14,7 @@ Principle of least privilege, split privileges between system processes:
 **Design**
 
 PersDB is split into three (or four with wss) different type of processes, each with it's own set of privileges:
-* master (master priv)
+* [master](https://github.com/Netsend/persdb/blob/master/lib/master.js) (master priv)
   * read password database
   * fork preauth_exec and db_exec processes
   * authenticate and authorize clients coming in via preauth_exec
