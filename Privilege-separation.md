@@ -4,6 +4,8 @@ Mitigate exploitation of any bugs in the [bundled C/C++](https://github.com/joye
 
 **How**
 
+![flow chart](https://www.netsend.nl/persdb_flow_chart.svg)
+
 Principle of least privilege, split privileges between system processes:
 * chroot to /var/empty
 * drop to a system account that is only used for one specific type of process/privilege
@@ -30,8 +32,6 @@ PersDB is split into three (or four with wss) different type of processes, each 
 * [wss_server](https://github.com/Netsend/persdb/blob/master/lib/wss_server.js) (wss priv)
   * handle incoming connections via WebSocket tls
   * only support forward secure key exchange with AEAD ciphers (at the moment that is RSA-CHACHA20-POLY1305 and RSA-AES128-GCM-SHA256, both DHE and ECDHE)
-
-![flow chart](https://www.netsend.nl/persdb_flow_chart.svg)
 
 The master process is started as root. Reads config and password databases, then spawns db children and an unprivileged preauth child to handle incoming connections (local TCP and/or WebSocket depending on configured listen directive). Once all this is done the master process [chroots](https://www.npmjs.org/package/chroot) itself and drops privileges to the configured user and group. An IPC channel is kept open during the whole lifetime of the process to each spawned process. After dropping privileges _master_ sends each perspective configuration (import and export rules) to the corresponding db child, so that the child can initiate new connections.
 
