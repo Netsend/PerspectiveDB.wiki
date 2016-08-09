@@ -4,7 +4,7 @@ The master process receives and initiates new connections. The first packet on a
 
 A db process receives authenticated connections accompanied with a perspective name from the master process (it's parent). The local offset is determined and a data request is sent to the other side. At the same time a data request is expected from the peer. If both parties exchanged one data request, data can be sent in both or only one direction.
 
-![flow chart](https://www.netsend.nl/persdb_protocol_flow_chart.svg)
+![flow chart](https://www.netsend.nl/pdb_protocol_flow_chart.svg)
 
 ## Properties ##
 * simple, easy to parse and bounds check "auth" packet (max 1024 bytes)
@@ -48,4 +48,4 @@ The master process is able to open up a version channel. A version channel facil
 
 A version request consists of an optional id. The database is expected to return the latest version of the requested id, or in case id is null, the latest version that is written in the DAG. All operations must be run on the _local database.
 
-![flow chart](https://www.netsend.nl/persdb_fork_flow_chart.svg)
+![flow chart](https://www.netsend.nl/pdb_fork_flow_chart.svg)
